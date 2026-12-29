@@ -11,6 +11,5 @@ export default defineConfig([
     "next-env.d.ts",
     // CI/CD tooling is standalone CommonJS Node code, not application source.
     ".ci/**",
-    "Adaptive_CI_CD-main/**",
   ]),
 ]);

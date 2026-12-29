@@ -101,8 +101,12 @@ function detectTypecheck(pkg) {
 }
 
 function detectDeployTarget() {
+  // Netlify's Next.js runtime deploys connected Git branches after its build.
+  // Check it before other provider files so stale provider configuration cannot
+  // select the wrong deployment target.
+  if (exists('netlify.toml') || exists('.netlify'))           return 'netlify';
+  if (exists('amplify.yml'))                                  return 'amplify';
   if (exists('vercel.json') || exists('.vercel'))           return 'vercel';
-  if (exists('netlify.toml') || exists('.netlify'))         return 'netlify';
   if (exists('fly.toml'))                                   return 'fly';
   if (exists('railway.toml'))                               return 'railway';
   if (exists('render.yaml'))                                return 'render';

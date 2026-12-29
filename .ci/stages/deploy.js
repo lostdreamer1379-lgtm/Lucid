@@ -26,6 +26,12 @@ function deploy() {
 
   switch (deployTarget) {
 
+    case 'amplify': {
+      console.log('ℹ️  Amplify Hosting deploys the connected Git branch after this commit.');
+      console.log('   CI validation is complete; monitor the deployment in the AWS Amplify console.');
+      break;
+    }
+
     case 'vercel': {
       requireEnv('VERCEL_TOKEN');
       requireEnv('VERCEL_ORG_ID');
@@ -38,10 +44,8 @@ function deploy() {
     }
 
     case 'netlify': {
-      requireEnv('NETLIFY_AUTH_TOKEN');
-      requireEnv('NETLIFY_SITE_ID');
-      run('npm install -g netlify-cli');
-      run('netlify deploy --prod --dir=dist --auth=$NETLIFY_AUTH_TOKEN --site=$NETLIFY_SITE_ID');
+      console.log('ℹ️  Netlify deploys the connected Git branch using netlify.toml.');
+      console.log('   CI validation is complete; monitor the deployment in the Netlify dashboard.');
       break;
     }
 
